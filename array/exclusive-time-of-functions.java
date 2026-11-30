@@ -1,0 +1,33 @@
+class Solution
+ {
+    public int[] exclusiveTime(int n, List<String> logs) 
+    {
+         int[] res = new int[n];
+        Deque<Integer> stack = new ArrayDeque<>();
+        int prevTime = 0;
+
+        for (String log : logs) {
+           
+            String[] parts = log.split(":");
+            int id = Integer.parseInt(parts[0]);
+            String typ = parts[1];
+            int time = Integer.parseInt(parts[2]);
+
+            if (typ.equals("start")) {
+                if (!stack.isEmpty()) {
+                   
+                    res[stack.peek()] += time - prevTime;
+                }
+                stack.push(id);
+                prevTime = time; 
+            } else {
+                int cur = stack.pop();
+                res[cur] += time - prevTime + 1;
+                prevTime = time + 1; 
+            }
+        }
+        return res;
+    }
+
+
+    }
